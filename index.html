@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Value Card Sort</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='5' fill='%23255544'/%3E%3Cpath d='M16 6Q17 15 25 16Q17 17 16 26Q15 17 7 16Q15 15 16 6' fill='%23ffe7ae'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="values.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.2 2.5Q12 12.2 12 14M12 17h.01"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3.4 9.5a9 9 0 1 1 1.1 7.3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="mix" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2.3 0 4.3-3M14.7 9q2-3 4.3-3h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="grip" viewBox="0 0 24 24">
+      <path d="M8.5 5h.01m7 0h.01M8.5 12h.01m7 0h.01M8.5 19h.01m7 0h.01" stroke-width="3.4"/>
+    </symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M21.5 11.5a9.3 8.8 0 0 1-9.5 9 11 11 0 0 1-4.1-.8L3 21l1.4-4.3a8.6 8.6 0 0 1-1.9-5.2 9.5 8.9 0 0 1 19 0Z"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m8 8 13 5.2-5.2 2.6L13 21Z" fill="currentColor" fill-opacity=".12"/><path d="M3 3l2 2m4-3v2m-7 5h2m9-4 2-2M3 15l2-2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="empty" viewBox="0 0 64 60">
+      <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14" y="11" width="30" height="39" rx="5" transform="rotate(-13 29 30)" fill="var(--panel)"/>
+        <g transform="rotate(9 36 32)"><rect x="21" y="12" width="30" height="39" rx="5" fill="var(--panel)"/><path d="M36 24v15m-6-6 6 6 6-6"/></g>
+      </g>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="3" y="8" width="25" height="32" rx="4.5" transform="rotate(-15 15 24)" fill="#efc47d" stroke="#254f42" stroke-width="1.7"/>
+          <rect x="10" y="5" width="25" height="33" rx="4.5" fill="#aacdb6" stroke="#254f42" stroke-width="1.7"/>
+          <g transform="rotate(12 28 23)"><rect x="15" y="6" width="26" height="34" rx="4.5" fill="#255342" stroke="#244b3f" stroke-width="1.6"/>
+          <path d="M28 12Q29 22 37 23Q29 24 28 34Q27 24 19 23Q27 22 28 12" fill="#fff6d9"/></g>
+        </svg>
+        Value Card Sort
+      </div>
+      <nav aria-label="Sort controls">
+        <button id="instructions" aria-label="How to sort"><svg><use href="#help"/></svg><span>How to sort</span></button>
+        <span class="divider"></span>
+        <button id="reset" aria-label="Reset"><svg><use href="#restart"/></svg><span>Reset</span></button>
+        <button id="export" class="primary" aria-label="Export PDF" title="Export PDF"><svg><use href="#download"/></svg><span>Export PDF</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section data-zone="0" aria-labelledby="deck-heading">
+      <div class="toolbar">
+        <h1 id="deck-heading">Unsorted cards <span class="count" id="remaining"></span></h1>
+        <div class="tools">
+          <button id="add" aria-label="Add value"><svg><use href="#plus"/></svg><span>Add value</span></button>
+          <button id="shuffle" aria-label="Shuffle unsorted cards"><svg><use href="#mix"/></svg><span>Shuffle</span></button>
+          <span class="divider"></span>
+          <button id="back" class="round" aria-label="Previous cards"><svg><use href="#prev"/></svg></button>
+          <span id="page" aria-live="polite"></span>
+          <button id="forward" class="round" aria-label="Next cards"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+      <div id="deck"></div>
+    </section>
+    <div class="guide">
+      <p><svg><use href="#pointer"/></svg><span>Drag cards into the columns or click a card to sort and comment.</span></p>
+      <div class="progress"><span id="status" aria-live="polite"></span><progress aria-label="Cards sorted" value="0" max="83"></progress></div>
+    </div>
+    <div id="board">
+      <section data-zone="1" aria-labelledby="very">
+        <h2 id="very"><svg viewBox="0 0 32 32"><path d="M16 28C12 25 2.5 18.4 2.5 10.8 2.5 2.7 12 1.8 16 8c4-6.2 13.5-5.3 13.5 2.8C29.5 18.4 20 25 16 28Z"/></svg>Very important to me<span class="count"></span></h2>
+        <div class="pile"></div>
+      </section>
+      <section data-zone="2" aria-labelledby="important">
+        <h2 id="important"><svg viewBox="0 0 32 32"><path d="M14.7 3.8q1.3-2.6 2.6 0l3.4 7.1 7.8 1.1q2.8.4.7 2.5l-5.6 5.4 1.3 7.6q.5 2.8-2 1.5L16 25.3 9.1 29q-2.5 1.3-2-1.5l1.3-7.6-5.6-5.4Q.7 12.4 3.5 12l7.8-1.1Z"/></svg>Important to me<span class="count"></span></h2>
+        <div class="pile"></div>
+      </section>
+      <section data-zone="3" aria-labelledby="not">
+        <h2 id="not"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M10 16h12" stroke-width="2.6"/></svg>Not important to me<span class="count"></span></h2>
+        <div class="pile"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span id="storage"><svg><use href="#lock"/></svg>Saved in this browser</span>
+    <span>Based on the <a href="https://www.motivationalinterviewing.org/sites/default/files/valuescardsort_0.pdf" target="_blank" rel="noopener noreferrer">Personal Values Card Sort</a> &middot; University of New Mexico, 2001</span>
+  </footer>
+
+  <div id="preview">
+    <div class="report-tools">
+      <button id="return"><svg><use href="#prev"/></svg>Back to sort</button>
+      <span>Choose <b>Save as PDF</b> as the printer or destination.</span>
+      <button id="print" class="primary"><svg><use href="#download"/></svg>Print / Save PDF</button>
+    </div>
+    <div id="report"></div>
+  </div>
+
+  <template id="report-table">
+    <table>
+      <colgroup><col class="icon-col"><col class="value-col"><col></colgroup>
+      <thead>
+        <tr><th colspan="3"><h2></h2></th></tr>
+        <tr><th scope="col">Icon</th><th scope="col">Name / Description</th><th scope="col">Comments</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </template>
+
+  <template id="card-template">
+    <article class="card">
+      <span class="handle"><svg><use href="#grip"/></svg></span>
+      <button class="card-body">
+        <span class="art"></span>
+        <span class="copy"><span class="name"></span><span class="detail"></span></span>
+      </button>
+      <button class="comment"><svg><use href="#bubble"/></svg></button>
+    </article>
+  </template>
+  <dialog id="editor" aria-labelledby="title">
+    <form>
+      <button type="button" class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <div class="art"></div>
+      <h2 id="title"></h2>
+      <p id="definition"></p>
+      <label id="custom">Value name<input id="name" maxlength="60" required pattern=".*\S.*" placeholder="What matters to you?"></label>
+      <label>Placement<select id="placement"><option value="0">Unsorted</option></select></label>
+      <label>Comment <span>(optional)</span><textarea id="note" rows="4" placeholder="Why did you put this value here?"></textarea></label>
+      <div class="actions"><button type="button" class="cancel">Cancel</button><button class="primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="how" aria-labelledby="how-title">
+    <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <h2 id="how-title">How to sort</h2>
+    <p>Think about what matters to you right now. There are no right answers, and each column can hold as many cards as you like.</p>
+    <p><b>Sort.</b> Drag a card to a column. On a touch screen, drag by the six dots. You can also click a card or press Enter on it to choose a placement.</p>
+    <p><b>Reflect.</b> Use the speech bubble to add or edit a comment. Move cards between columns or back to the deck at any time.</p>
+    <p><b>Make it yours.</b> Use Add value for a missing card. Export PDF previews your sorted cards and comments. Select Print / Save PDF and choose Save as PDF in your browser.</p>
+    <div class="actions"><button class="primary cancel">Got it</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="reset-title">
+    <h2 id="reset-title">Start over?</h2>
+    <p>This will clear your placements, comments and added values in this browser. Export a copy first if you want to keep them.</p>
+    <div class="actions"><button class="cancel">Cancel</button><button class="primary" id="clear">Reset cards</button></div>
+  </dialog>
+</body>
+</html>

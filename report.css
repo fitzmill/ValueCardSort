@@ -1,0 +1,118 @@
+#preview { display: none; }
+.previewing > :is(header, main, footer) { display: none; }
+.previewing #preview { display: block; }
+.report-tools {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 4%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-size: .92rem;
+}
+#report {
+  color: var(--ink);
+  background: white;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.report-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8pt;
+  color: var(--muted);
+  padding-bottom: 16pt;
+}
+.report-heading .brand { font-size: 20pt; gap: 9pt; }
+.report-heading .brand svg { width: 31pt; height: 31pt; }
+#report p { margin-bottom: 12pt; }
+#report table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#report table + table { margin-top: 18pt; }
+#report .icon-col { width: 55pt; }
+#report .value-col { width: 41%; }
+#report thead, #report tr { break-inside: avoid; }
+#report thead { break-after: avoid; }
+#report th[colspan] { padding: 0; }
+#report h2 {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  padding: 9pt 13pt;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 15pt;
+  border-radius: 8pt 8pt 0 0;
+}
+#report h2 svg { width: 17pt; height: 17pt; fill: var(--fill); stroke: var(--accent); }
+#report h2 span {
+  margin-left: auto;
+  font: 650 10pt "DM Sans", sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+#report th[scope] {
+  font-size: 8.5pt;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  background: color-mix(in srgb, var(--panel) 45%, white);
+  border-bottom: 1pt solid var(--dash);
+  padding: 5pt 9pt;
+}
+#report td {
+  padding: 5pt 9pt;
+  border-bottom: .6pt solid var(--line);
+  vertical-align: middle;
+}
+#report td:first-child, #report th[scope]:first-child { text-align: center; }
+#report td svg { display: block; width: 36pt; height: 30pt; margin: auto; stroke: #333e37; stroke-width: 2.4; }
+#report td:nth-child(2) { font-size: 9.5pt; color: #525d58; }
+#report strong { display: block; font: 550 12pt/1.25 var(--serif); color: var(--ink); margin-bottom: 2pt; }
+#report td:nth-child(3) { white-space: pre-wrap; border-left: .6pt solid #e6e8e3; }
+@media screen {
+  #report { max-width: 840px; margin: 24px auto; padding: min(4%, 40px); box-shadow: 0 2px 18px #23392c12; }
+}
+@media screen and (max-width: 740px) {
+  .report-tools span { order: 1; width: 100%; text-align: center; }
+  .report-tools button { padding: 9px; font-size: .87rem; }
+  #report { margin: 0; padding: 16px 8px; }
+  #report .icon-col { width: 42px; }
+  #report h2 { font-size: 13pt; padding: 8px; gap: 6px; }
+  #report td, #report th[scope] { padding: 7px 4px; }
+  #report th[scope] { font-size: 7pt; }
+  #report td svg { width: 32px; height: 30px; }
+}
+@page {
+  size: A4 portrait;
+  margin: 15mm 15mm 18mm;
+  @bottom-left {
+    content: "Personal Values Card Sort   /   University of New Mexico, 2001";
+    font: 8pt "DM Sans", sans-serif;
+    color: #64736b;
+  }
+  @bottom-right {
+    content: counter(page) "   /   " counter(pages);
+    font: 600 9pt "DM Sans", sans-serif;
+    color: #245342;
+  }
+}
+@media print {
+  :root { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { display: block; min-height: auto; }
+  body > :not(#preview), .report-tools { display: none; }
+  #preview { display: block; }
+}
